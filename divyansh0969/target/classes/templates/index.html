@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BFHL API Tester | Divyansh Sharma | 22BCE0969</title>
+    <style>
+  body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f4f6f9;
+    color: #2c3e50;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+  }
+
+  .container {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    margin: 40px;
+    max-width: 700px;
+    width: 100%;
+    transition: transform 0.2s ease-in-out;
+  }
+
+  .container:hover {
+    transform: translateY(-2px);
+  }
+
+  h2 {
+    margin-top: 0;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    text-align: center;
+  }
+
+  label {
+    display: block;
+    font-weight: 500;
+    margin: 15px 0 8px;
+    color: #34495e;
+  }
+
+  textarea {
+    width: 100%;
+    height: 120px;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 15px;
+    font-family: monospace;
+    resize: vertical;
+    background: #fafafa;
+    color: #2c3e50;
+    outline: none;
+    transition: border 0.2s ease;
+  }
+
+  textarea:focus {
+    border-color: #3498db;
+    background: #fff;
+  }
+
+  button {
+    margin-top: 15px;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    background: #3498db;
+    color: white;
+    box-shadow: 0 3px 8px rgba(52, 152, 219, 0.3);
+    transition: all 0.3s ease;
+  }
+
+  button:hover {
+    background: #2980b9;
+    transform: translateY(-1px);
+  }
+
+  h3 {
+    margin-top: 25px;
+    color: #2c3e50;
+    font-size: 1.3rem;
+  }
+
+  pre {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    overflow-x: auto;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #2c3e50;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+</style>
+
+</head>
+<body>
+<div class="container">
+    <h2>BFHL API Tester By Divyansh 22CE0969</h2>
+
+    <label>Enter Data (JSON):</label>
+    <textarea id="inputData">{
+  "data": ["1","2","a","b","@","#"]
+}</textarea>
+    <br>
+    <button onclick="sendRequest()">Send Request</button>
+
+    <h3>Response:</h3>
+    <pre id="responseBox"></pre>
+</div>
+
+<script>
+    async function sendRequest() {
+      const input = document.getElementById("inputData").value;
+      let responseBox = document.getElementById("responseBox");
+
+      try {
+        const res = await fetch("divyansh22bce0969/bfhl", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: input
+        });
+        const data = await res.json();
+        responseBox.textContent = JSON.stringify(data, null, 2);
+      } catch (error) {
+        responseBox.textContent = "Error: " + error;
+      }
+    }
+  </script>
+</body>
+</html>
